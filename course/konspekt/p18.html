@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Конспект § 18</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.92em' font-size='92'%3E%F0%9F%8C%B1%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Nunito:ital,wght@0,400;0,600;0,700;1,600&display=swap">
+<style>
+/* Layout: один стовпчик-зошит, блакитні блоки «у зошит» + сірі підписи «прочитай». */
+:root{
+  --paper:#fbf8f2;        /* тло-папір */
+  --card:#ffffff;         /* картка розділу */
+  --ink:#232028;          /* основний текст */
+  --muted:#6f6a78;        /* підписи «прочитай» */
+  --copy-bg:#eaf2fe;      /* блок «переписати» */
+  --copy-edge:#4f86d6;    /* рамка блоку «переписати» */
+  --term:#b5541f;         /* терміни */
+  --term-bg:#fdeee2;
+  --line:#e7e1d6;         /* розділювачі */
+  --num:#7a5bd0;          /* номери розділів */
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#191720; --card:#211e2a; --ink:#ece8f1; --muted:#a59fb2;
+    --copy-bg:#1d2a3e; --copy-edge:#5b90dd; --term:#f0a06a; --term-bg:#352419;
+    --line:#332e3e; --num:#a88bf0; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#191720; --card:#211e2a; --ink:#ece8f1; --muted:#a59fb2;
+  --copy-bg:#1d2a3e; --copy-edge:#5b90dd; --term:#f0a06a; --term-bg:#352419;
+  --line:#332e3e; --num:#a88bf0; color-scheme: dark;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:19px; line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:28px 60px;
+}
+.wrap{max-width:760px;margin:0 auto}
+
+h1{
+  font-family:"Comfortaa",sans-serif; font-weight:700;
+  font-size:1.7rem; line-height:1.2; margin:0 0 .25rem;
+  text-wrap:balance;
+}
+.lead{color:var(--muted); font-size:1.02rem; margin:0 0 1.4rem}
+.src{color:var(--muted); font-size:.85rem}
+
+/* легенда */
+.legend{
+  display:flex; flex-wrap:wrap; gap:.6rem 1.2rem;
+  background:var(--card); border:1px solid var(--line); border-radius:14px;
+  padding:.8rem 1rem; margin:0 0 1.8rem; font-size:.95rem;
+}
+.legend b{font-weight:700}
+.chip{display:inline-flex;align-items:center;gap:.45rem}
+.swatch{width:1.1rem;height:1.1rem;border-radius:5px;flex:none}
+.sw-copy{background:var(--copy-bg);border:2px solid var(--copy-edge)}
+.sw-read{background:transparent;border:2px dashed var(--muted)}
+
+/* розділ */
+section{
+  background:var(--card); border:1px solid var(--line); border-radius:16px;
+  padding:1.1rem 1.2rem 1.3rem; margin:0 0 1.1rem;
+}
+h2{
+  font-family:"Comfortaa",sans-serif; font-weight:700;
+  font-size:1.18rem; line-height:1.25; margin:.1rem 0 .8rem;
+  display:flex; gap:.6rem; align-items:baseline; text-wrap:balance;
+}
+h2 .n{
+  font-family:"Comfortaa",sans-serif; color:var(--num); font-weight:700;
+  font-size:1.5rem; line-height:1; flex:none;
+}
+
+/* блок, який треба переписати */
+.copy{
+  background:var(--copy-bg); border-left:5px solid var(--copy-edge);
+  border-radius:0 12px 12px 0; padding:.7rem .95rem; margin:.7rem 0;
+}
+.copy p{margin:.35rem 0}
+.copy p:first-child{margin-top:0}
+.copy p:last-child{margin-bottom:0}
+.copy b{color:var(--ink)}
+
+/* підказка «просто прочитай» */
+.read{
+  color:var(--muted); font-size:.95rem; font-style:italic;
+  border-left:3px dashed var(--line); padding:.1rem 0 .1rem .8rem; margin:.6rem 0;
+}
+.read b{font-style:normal;color:var(--ink)}
+
+/* терміни */
+.term{color:var(--term); font-weight:700; font-style:normal}
+
+/* рамка-означення */
+.def{
+  background:var(--term-bg); border:1px solid var(--term);
+  border-radius:12px; padding:.6rem .9rem; margin:.7rem 0;
+}
+.def .word{color:var(--term); font-weight:700}
+
+/* підсумок */
+.summary{border:2px solid var(--num)}
+.summary h2{color:var(--num)}
+.summary ul{margin:.3rem 0 0; padding-left:1.2rem}
+.summary li{margin:.4rem 0}
+
+/* словничок */
+.words{display:flex;flex-wrap:wrap;gap:.5rem}
+.words span{
+  background:var(--term-bg); color:var(--term); font-weight:700;
+  border-radius:999px; padding:.2rem .7rem; font-size:.9rem;
+}
+
+footer{color:var(--muted); font-size:.85rem; text-align:center; margin-top:1.6rem}
+
+@media (max-width:420px){
+  body{font-size:18px}
+  h1{font-size:1.45rem}
+}
+@media print{
+  :root{--paper:#fff;--card:#fff}
+  body{font-size:12pt;padding:0}
+  section,.legend{break-inside:avoid; border-color:#bbb}
+  .copy{background:#eef4fd}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>§ 18. Чому і як живляться організми</h1>
+  <p class="lead">Кінь їсть траву, а трава сама утворює поживні речовини. Розберімося, як це відбувається. <span class="src">(підручник, стор. 80–84)</span></p>
+
+  <div class="legend">
+    <span class="chip"><span class="swatch sw-copy"></span><span><b>Блакитне</b> — перепиши в зошит</span></span>
+    <span class="chip"><span class="swatch sw-read"></span><span><b>Сіре курсивом</b> — просто прочитай</span></span>
+  </div>
+
+  <div class="copy">
+    <p>Запиши заголовок <b>§ 18. Чому і як живляться організми.</b></p>
+    <p>Живлення, дихання й ріст — приклади <span class="term">біологічних явищ</span>, тобто змін у живій природі.</p>
+  </div>
+
+  <section>
+    <h2><span class="n">1</span> Що таке органічні та неорганічні речовини</h2>
+    <div class="copy">
+      <p><span class="term">Органічні речовини</span> містять атоми Карбону. Приклади — білки, жири й вуглеводи (цукор, крохмаль).</p>
+      <p><span class="term">Неорганічні речовини</span> — вода, кисень, залізо, мінеральні солі й вуглекислий газ.</p>
+    </div>
+    <p class="read">На мал. 101 у складі і тварин, і рослин є <b>Оксиген, Карбон, Гідроген, Нітроген і Фосфор</b>. Найбільша частка за масою в обох діаграмах припадає на Оксиген.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">2</span> Навіщо організмам живлення</h2>
+    <div class="copy">
+      <div class="def">
+        <span class="word">Живлення</span> — це сукупність процесів, що забезпечують надходження із зовнішнього середовища речовин, необхідних для життєдіяльності організмів.
+      </div>
+      <p><span class="term">Поживні речовини</span> дають організму енергію та будівельний матеріал для росту, руху, розвитку й розмноження.</p>
+      <p><span class="term">Автотрофи</span> самі утворюють органічні речовини з неорганічних. Зелені рослини та деякі бактерії використовують для цього енергію світла.</p>
+      <p><span class="term">Гетеротрофи</span> споживають готові органічні речовини. Це тварини (зокрема людина), гриби, багато бактерій і деякі паразитичні рослини.</p>
+    </div>
+    <p class="read">На мал. 102 кінь їсть траву. <b>Трава — автотроф</b>, а <b>кінь — гетеротроф</b>. Частинка «авто-» означає «сам».</p>
+  </section>
+
+  <section>
+    <h2><span class="n">3</span> Як живляться зелені рослини</h2>
+    <div class="copy">
+      <p><span class="term">Мінеральне живлення</span> — корені поглинають із ґрунту воду й розчинені в ній мінеральні солі.</p>
+      <p><span class="term">Повітряне живлення</span> — через листки в рослину надходить вуглекислий газ із повітря.</p>
+      <p><span class="term">Фотосинтез</span> — утворення глюкози з води й вуглекислого газу за допомогою енергії світла. При цьому виділяється кисень.</p>
+      <p>Фотосинтез відбувається в <span class="term">хлоропластах</span>. Зелений пігмент <span class="term">хлорофіл</span> поглинає світло, а його енергія запасається в органічних речовинах. З частини глюкози рослина утворює запасну речовину — <b>крохмаль</b>.</p>
+      <p><b>Рівняння фотосинтезу (на світлі)</b><br>
+        6CO<sub>2</sub> + 6H<sub>2</sub>O → C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6O<sub>2</sub></p>
+    </div>
+    <p class="read">Прочитай рівняння словами. <b>Вуглекислий газ і вода</b> — речовини, з яких на світлі утворюються <b>глюкоза й кисень</b>. У пляшці з газованою водою немає хлоропластів, тож фотосинтез не відбудеться.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">4</span> Навіщо рослинам інші способи живлення</h2>
+    <div class="copy">
+      <p>Деякі зелені рослини поєднують фотосинтез з іншими способами живлення, щоб отримати речовини, яких їм бракує.</p>
+      <p><span class="term">Напівпаразит</span> омела біла фотосинтезує, а воду й мінеральні речовини бере з дерева, на якому росте.</p>
+      <p><span class="term">Мікотрофні рослини</span>, наприклад осика, отримують воду й мінеральні речовини за допомогою грибниці, яка контактує з їхніми коренями.</p>
+      <p><span class="term">Комахоїдні рослини</span>, наприклад венерина мухоловка й росичка, фотосинтезують і ловлять комах, щоб отримати сполуки Нітрогену.</p>
+    </div>
+    <p class="read">На болоті, де в ґрунті мало доступних сполук Нітрогену, <b>росичка</b> отримує їх із комах. Глюкозу вона й далі утворює завдяки фотосинтезу.</p>
+  </section>
+
+  <section class="summary">
+    <h2>Коротко про головне</h2>
+    <p class="read" style="margin-top:0">Це теж перепиши — це висновки параграфа.</p>
+    <div class="copy">
+      <ul>
+        <li>Живлення забезпечує організми енергією та речовинами. Основні типи живлення — автотрофне й гетеротрофне.</li>
+        <li>Корені поглинають воду й солі. Листки вбирають CO<sub>2</sub>. На світлі під час фотосинтезу утворюються глюкоза й кисень.</li>
+        <li>Деякі зелені рослини доповнюють фотосинтез іншими способами живлення.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Словничок</h2>
+    <div class="words">
+      <span>поживні речовини</span><span>автотрофи</span><span>гетеротрофи</span>
+      <span>мінеральне живлення</span><span>повітряне живлення</span><span>фотосинтез</span>
+      <span>хлоропласти</span><span>хлорофіл</span>
+    </div>
+  </section>
+
+  <footer>Д. Д. Біда, «Пізнаємо природу», 6 клас · § 18, стор. 80–84</footer>
+
+</div>
+</body>
+</html>
